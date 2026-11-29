@@ -3,6 +3,49 @@
 
 @import "minima";
 
+// Header menu (see _includes/header.html): inline links on wide screens,
+// a native <details> disclosure on small screens.
+.site-nav {
+	.nav-menu {
+		display: none;
+	}
+
+	@include media-query($on-palm) {
+		.nav-links {
+			display: none;
+		}
+
+		.nav-menu {
+			display: block;
+		}
+	}
+}
+
+.nav-menu summary {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0 10px;
+	line-height: 1;
+	color: $grey-color-dark;
+	cursor: pointer;
+	list-style: none;
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+
+	.menu-icon {
+		fill: currentColor;
+	}
+}
+
+.nav-menu-links {
+	padding-bottom: 5px;
+}
+
 @media (prefers-color-scheme: dark) {
 
 	body {
@@ -67,10 +110,8 @@
 		.page-link {
 			color: #bbbbbb;
 		}
-		.menu-icon {
-			> svg path {
-				fill: #999999;
-			}
+		.nav-menu summary {
+			color: #999999;
 		}
 	}
 
