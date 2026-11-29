@@ -11,6 +11,8 @@
 	}
 
 	@include media-query($on-palm) {
+		top: 5px; // center the 46px-tall menu in the header (minima uses 9px for its smaller icon)
+
 		.nav-links {
 			display: none;
 		}
